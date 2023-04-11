@@ -17,3 +17,26 @@ Here's a description of all the properties and methods of the OpenApiPlugin inte
   add route info to path
 
 Example: example/plugins/auth.js
+
+
+```js
+ context.$openapidoc.setAccess((file) => {
+    return file !== 'no-access';
+  })
+
+  context.$openapidoc.setFooter('<div><b>Nuxt OpenApi doc panel</b> </div>')
+```
+
+### use open api url
+
+```js
+{
+  // ...
+  files: function() {
+    return {
+      'https://petstore.swagger.io/v2/swagger.json': 'petstore url'
+    }
+  },
+  // ...
+}
+```
