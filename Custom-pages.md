@@ -1,8 +1,8 @@
-1. Create custom page, for example `pages/docs/petstore_extended/en/custom/page1.vue`
+1. Create custom page, for example `pages/docs/petstore_extended/:locale/custom/page1.vue`
 
  - `docs` - path from config (docs default)
  - `petstore_extended` - doc name
- - `en` - locale (en default)
+ - `:locale` - locale (en default)
  - `custom` - static path
  - `page1` - page name
 
