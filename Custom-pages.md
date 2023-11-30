@@ -11,33 +11,41 @@
 ```js
 <template>
   <div class="items-top min-h-screen bg-gray-100 sm:items-center sm:pt-0">
-    <div v-html="content"></div>
+    <client-only>
+      <div v-html="content"></div>
+    </client-only>
     <hr>
     <div>my custom page</div>
   </div>
 </template>
 
-<script>
-import axios from "axios";
+<script setup lang="ts">
+import {definePageMeta, ref, onMounted, useOpenApiDataState, useFetch} from "#imports";
+import axios from 'axios'
 
-export default {
-  name: 'CustomPage',
-  layout: 'apidocs-layout-petstore_extended',
-  data() {
-    return {
-      content: ''
-    }
-  },
-  async mounted() {
-    this.content = await axios.get('https://jsonplaceholder.typicode.com/todos/1').then(result => {
-      return `<b>${result.data.title}</b>`
-    })
-  }
+definePageMeta({
+  layout: 'open-api-layout',
+});
+
+const { data } = useOpenApiDataState()
+const { data: result } = await useFetch("/docs/query/file/page")
+
+data.value = {
+  ...result.value as any,
+  name: 'page'
 }
+
+const content = ref('')
+
+onMounted(async () => {
+  const result = await axios.get('https://jsonplaceholder.typicode.com/todos/1')
+  content.value = `<b>${result.data.title}</b>`
+})
 </script>
+
 ```
 
-here you need to replace the layout parameter `apidocs-layout-{doc name}`
+here you need to replace the page parameter to you page name
 
 3. add custom routes to openapi specification
 
