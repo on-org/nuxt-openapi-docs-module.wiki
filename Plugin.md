@@ -22,17 +22,3 @@ Example: example/plugins/auth.js
 
   context.$openapidoc.setFooter('<div><b>Nuxt OpenApi doc panel</b> </div>')
 ```
-
-### use open api url
-
-```js
-{
-  // ...
-  files: function() {
-    return {
-      'https://petstore.swagger.io/v2/swagger.json': 'petstore url'
-    }
-  },
-  // ...
-}
-```
