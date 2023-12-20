@@ -9,10 +9,6 @@ Here's a description of all the properties and methods of the OpenApiPlugin inte
   This method allows you to add a translation for a specific language. The lang parameter specifies the language code (e.g., "en", "fr", "es"), while the locale parameter is an object that maps translation keys to their respective translations.
 - `setAccess(accessor: (path: string) => boolean): boolean`
   This method sets the accessor function that determines whether the user has access to a specific file. The accessor function takes a file path as input and returns a boolean indicating whether the user has access.
-- `setFooter(footer: null|string): void`
-  This method sets the footer text that is displayed in the API documentation. The footer parameter is a string representing the text to be displayed. If null is passed as the parameter, the footer will be removed.
-- `setLogo(logo: string): void`
-  This method sets the html(or svg) of the logo that is displayed in the API documentation.
 - `setRouteInfo(routeInfo: (file: string, url: string, method: string) => string|null): void;`
   add route info to path
 
