@@ -20,30 +20,18 @@
 </template>
 
 <script setup lang="ts">
-import {definePageMeta, ref, onMounted, useOpenApiDataState, useFetch} from "#imports";
-import axios from 'axios'
-
-definePageMeta({
-  layout: 'open-api-layout',
+defineI18nRoute({
+  locales: ['en', 'ru'],
 });
 
-const { data } = useOpenApiDataState()
-const { data: result } = await useFetch("/docs/query/file/page")
-
-data.value = {
-  ...result.value as any,
-  name: 'page'
-}
-
-const content = ref('')
-
-onMounted(async () => {
-  const result = await axios.get('https://jsonplaceholder.typicode.com/todos/1')
-  content.value = `<b>${result.data.title}</b>`
-})
+definePageMeta({
+  layout: 'open-api-layout-petstore_extended',
+});
 </script>
 
 ```
+
+where open-api-layout-petstore_extended is `open-api-layout-${doc_name}`
 
 here you need to replace the page parameter to you page name
 
