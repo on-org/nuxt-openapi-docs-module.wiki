@@ -1,2 +1,1 @@
-For security and optimization purposes, I recommend enabling splitChunks - layouts. This will reduce the bundle size and increase the loading speed.
-https://nuxtjs.org/docs/configuration-glossary/configuration-build/#splitchunks
+--
